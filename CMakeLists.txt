@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 4.2.0)
+project(rulegenerator LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_subdirectory(external/pugixml-1.15)
+add_executable(rulegenerator src/rulegenerator.cpp)
+target_link_libraries(rulegenerator PRIVATE pugixml)

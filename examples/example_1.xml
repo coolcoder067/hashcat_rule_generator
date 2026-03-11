@@ -1,0 +1,19 @@
+<main>
+	<c>low</c> <!--  Make the entire word lowercase  !-->
+	<c maybe="true">inc 1234 -1</c> <!--  Append the string `1234` (or skip)  !-->
+	<c maybe="true">rep oO 0</c> <!--  Replace all o's and O's with 0 (or skip)  !-->
+	<c>pur ad</c> <!--  Purge one of the following characters: a, d  !-->
+</main>
+<!--
+	Say one of the words in your wordlist is `password`. Hashcat will produce and check the hash of:
+	pssword
+	passwor
+	pssw0rd
+	passw0r
+	pssword1234
+	passwor1234
+	pssw0rd1234
+	passw0r1234
+
+	You see how with only a few rules we were able to generate all those candidates.
+!-->
