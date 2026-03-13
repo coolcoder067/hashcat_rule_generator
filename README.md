@@ -163,10 +163,17 @@ sudo apt install hashcat
 
 Preferred development environment is vscode. Tested on mac.
 
-1. Using homebrew install `llvm`, `ninja`, `cmake`
-2. To override system clang, append `export PATH="/opt/homebrew/opt/llvm/bin:$PATH"` to ~/.zshrc
-3. Install extensions "CMake Tools" and "C/C++"
-4. Clone the git repo using "Clone Git Repository..." under the menu page
+1. Install xcode command line tools with `xcode-select --install`
+2. Using homebrew install `llvm`, `ninja`, `cmake`
+3. To override system clang, append `export PATH="/opt/homebrew/opt/llvm/bin:$PATH"` to ~/.zshrc
+4. In vscode, install extensions "CMake Tools" and "C/C++"
+5. Clone the git repo using "Clone Git Repository..." under the startup menu
+
+### If Intellisense won't work...
+
+Use `C/C++: Log Diagnostics`. The compiler path should be system clang, not homebrew clang. `CMake Tools` should NOT be referenced as a configuration provider.
+
+If either of those is not the case, check to make sure `c_cpp_properties.json` or `settings.json` was not modified.
 
 ### Build
 
