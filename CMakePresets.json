@@ -2,8 +2,8 @@
     "version": 10,
     "configurePresets": [
         {
-            "name": "debug",
-            "displayName": "Debug",
+            "name": "debug-mac",
+            "displayName": "Debug: Mac",
             "binaryDir": "build/debug",
             "cacheVariables": {
                 "CMAKE_C_COMPILER": "clang",
@@ -14,8 +14,8 @@
             "generator": "Ninja"
         },
         {
-            "name": "release",
-            "displayName": "Release",
+            "name": "release-mac",
+            "displayName": "Release: Mac",
             "binaryDir": "build/release",
             "cacheVariables": {
                 "CMAKE_C_COMPILER": "clang",
@@ -24,6 +24,22 @@
                 "CMAKE_OSX_SYSROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
             },
             "generator": "Ninja"
+        },
+        {
+            "name": "release-default",
+            "displayName": "Release: Default",
+            "binaryDir": "build/release-default",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "debug-default",
+            "displayName": "Debug: Default",
+            "binaryDir": "build/debug-default",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
         }
     ]
 }

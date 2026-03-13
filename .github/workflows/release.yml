@@ -1,0 +1,41 @@
+name: Release binary
+
+on:
+  push:
+    tags:
+      - '*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    name: Build ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+      - name: Install cmake
+        uses: lukka/get-cmake@latest
+      - name: Build
+        run: |
+          cmake --preset release-default
+          cmake --build --preset release-default
+      - name: Rename artifact
+        run: |
+          if [[ "${{ matrix.os }}" == "windows-latest" ]]; then
+            mv build/release/rulegenerator.exe rulegenerator-windows.exe
+          elif [[ "${{ matrix.os }}" == "ubuntu-latest" ]]; then
+            mv build/release/rulegenerator rulegenerator-linux
+          elif [[ "${{ matrix.os }}" == "macos-latest" ]]; then
+            mv build/release/rulegenerator rulegenerator-macos
+          fi
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: rulegenerator-*
