@@ -65,5 +65,5 @@ jobs:
         with:
           tag_name: ${{ steps.meta.outputs.version }}
           prerelease: ${{ steps.meta.outputs.prerelease }}
-          files: artifacts/*
+          files: artifacts/*/*
           body: Download the following executables, or build from source using the instructions in the README.
