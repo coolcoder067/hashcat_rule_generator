@@ -25,10 +25,10 @@ jobs:
       - name: Configure
         run: cmake --preset release-default
       - name: Build
-        run: cmake --build build/release-default
+        run: cmake --build build/release-default --config Release
       - name: Rename artifact (windows)
         if: matrix.os == 'windows-latest'
-        run: mv build/release-default/rulegenerator.exe rulegenerator-windows.exe
+        run: mv build/release-default/Release/rulegenerator.exe rulegenerator-windows.exe
       - name: Rename artifact (linux)
         if: matrix.os == 'ubuntu-latest'
         run: mv build/release-default/rulegenerator rulegenerator-linux
