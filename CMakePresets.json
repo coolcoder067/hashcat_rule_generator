@@ -4,7 +4,7 @@
         {
             "name": "debug-mac",
             "displayName": "Debug: Mac",
-            "binaryDir": "build/debug",
+            "binaryDir": "build/debug-mac",
             "cacheVariables": {
                 "CMAKE_C_COMPILER": "clang",
                 "CMAKE_CXX_COMPILER": "clang++",
@@ -16,7 +16,7 @@
         {
             "name": "release-mac",
             "displayName": "Release: Mac",
-            "binaryDir": "build/release",
+            "binaryDir": "build/release-mac",
             "cacheVariables": {
                 "CMAKE_C_COMPILER": "clang",
                 "CMAKE_CXX_COMPILER": "clang++",
