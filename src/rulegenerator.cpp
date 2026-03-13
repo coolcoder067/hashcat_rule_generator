@@ -785,40 +785,56 @@ int main(int argc, char* argv[]) {
         // XML File Parsing
         // This is done before rule generation to not waste time making millions of rules only for there to be an error in the XML.
         ParsedXML conf;
-        pugi::xml_node defs = doc.child("defs");
-        if (defs) {
-            for (pugi::xml_node node : defs.children()) {
-                std::string node_name = node.name();
-                if (node_name == "d") {
-                    processDefinition(node, conf); // Function returns void, pointer is passed in instead
-                } else if (node_name == "c") { // Parse command
-                    throw DescriptiveError("Command found inside <defs> tag.");
-                } else if (node_name == "f") {
-                    throw DescriptiveError("Fork found inside <defs> tag.");
-                } else if (node_name == "b") {
-                    throw DescriptiveError("Branches can only go inside forks.");
-                } else {
-                    throw DescriptiveError("Unrecognized node name \"" + node_name + "\"");
+        bool seen_main = false;
+        bool seen_defs = false;
+        for (pugi::xml_node root_node : doc.children()) {
+            std::string root_node_name = root_node.name();
+            if (root_node_name == "main") {
+                if (seen_main) {
+                    throw DescriptiveError("Multiple <main> nodes found.");
                 }
-            }
-        }
-        pugi::xml_node main = doc.child("main");
-        if (!main) {
-            throw DescriptiveError("No <main> node found.");
-        }
-        for (pugi::xml_node node : main.children()) {
-            std::string node_name = node.name();
-            if (node_name == "d") {
-                throw DescriptiveError("Definitions must be declared inside a <defs> tag at the main level.");
-            } else if (node_name == "c") { // Parse command
-                conf.sequence.push_back(processCommand(node, conf.defs));
-            } else if (node_name == "f") {
-                conf.sequence.push_back(processFork(node, conf.defs));
-            } else if (node_name == "b") {
-                throw DescriptiveError("Branches can only go inside forks.");
+                seen_main = true;
+                // Process main node
+                for (pugi::xml_node node : root_node.children()) {
+                    std::string node_name = node.name();
+                    if (node_name == "d") {
+                        throw DescriptiveError("Definitions must be declared inside a <defs> tag at the main level.");
+                    } else if (node_name == "c") { // Parse command
+                        conf.sequence.push_back(processCommand(node, conf.defs));
+                    } else if (node_name == "f") {
+                        conf.sequence.push_back(processFork(node, conf.defs));
+                    } else if (node_name == "b") {
+                        throw DescriptiveError("Branches can only go inside forks.");
+                    } else {
+                        throw DescriptiveError("Unrecognized node name \"" + node_name + "\"");
+                    }
+                }
+            } else if (root_node_name == "defs") {
+                if (seen_defs) {
+                    throw DescriptiveError("Multiple <defs> nodes found.");
+                }
+                seen_defs = true;
+                // Process defs node
+                for (pugi::xml_node node : root_node.children()) {
+                    std::string node_name = node.name();
+                    if (node_name == "d") {
+                        processDefinition(node, conf); // Function returns void, pointer is passed in instead
+                    } else if (node_name == "c") { // Parse command
+                        throw DescriptiveError("Command found inside <defs> tag.");
+                    } else if (node_name == "f") {
+                        throw DescriptiveError("Fork found inside <defs> tag.");
+                    } else if (node_name == "b") {
+                        throw DescriptiveError("Branches can only go inside forks.");
+                    } else {
+                        throw DescriptiveError("Unrecognized node name \"" + node_name + "\"");
+                    }
+                }
             } else {
-                throw DescriptiveError("Unrecognized node name \"" + node_name + "\"");
+                throw DescriptiveError("Invalid top-level node <" + root_node_name + ">. Only <main> and <defs> allowed");
             }
+        }
+        if (!seen_main) {
+            throw DescriptiveError("No <main> node found.");
         }
 
         // Rule Generation

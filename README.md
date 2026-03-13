@@ -17,7 +17,7 @@ Processes an XML configuration file and generates a corresponding hashcat .rule 
 
 The XML configuration file defines exactly how the program should produce the list of rules. Various commands are available to modify the raw password in different ways before checking it against the hash.
 
-At its simplest, the file consists of command tags (`<c>`) with a list of commands that are applied from top to bottom to the word. This includes changing capitalization, inserting and deleting letters, and much more. See the table for a complete list of commands.
+At its simplest, the file consists of command tags (`<c>`) inside a `<main>` node with a list of commands that are applied from top to bottom to the word. This includes changing capitalization, inserting and deleting letters, and much more. See the table for a complete list of commands.
 
 Where things get really powerful is with the fork tags (`<f>`). When the program encounters one of these it creates one or more new branches. Branches are made off of each branch that already exists, so each fork tag creates exponentially more rules.
 
@@ -27,9 +27,9 @@ If there would only be one command inside of a branch tag, you can instead direc
 
 The `maybe` keyword, when applied to command tags, acts like a mini-fork where one branch is simply nothing. If applied to fork tags, it’s like adding an empty option inside the fork. 
 
-You can define your own custom charsets `?0`, `?1`, and so on with definition tags (`<d>`) at the top of your file. Format is `<d>?0=chars</d>` for Character, `<d>?1=word1|word2</d>` for String. Character classes and other definitions can be included, for example `<d>?2=?0?d</d>` would match `0123456789achrs`.
+You can define your own custom charsets `?0`, `?1`, and so on with definition tags (`<d>`) in a `<defs>` tag at the top of your file. Format is `<d>?0=chars</d>` for Character, `<d>?1=word1|word2</d>` for String. Character classes and other definitions can be included, for example `<d>?2=?0?d</d>` would match `0123456789achrs`.
 
-See the examples folder for a few examples.
+See the docs/examples folder for a few examples.
 
 ## Type Definitions
 
@@ -101,12 +101,12 @@ sudo apt install hashcat
 | Toggle case of character at position (or all if no position given) | `tog [<position: Number>]` |
 | Toggle character after the n'th instance of a separator | `tos <number: Number> <separator: Character>` |
 | Title Case. Lowercase everything, then capitalize first letter and after separator (default space) | `tit [<separator: Character>]` |
-| Duplicate a section of the word (default 1 time, max 9). If positive, `number_of_letters` counts from start, if negative, `number_of_letters` counts from end, and if 0, `number_of_letters` specifies the entire word. Appended to the end of the section that was duplicated. | `dup <number_of_letters: NumberNegativeAllowed> [<number_of_times: NumberNonZero>]` |
+| Duplicate a section of the word (default 1 time, max 9). If positive, `number_of_letters` counts from start, if negative, `number_of_letters` counts from end, and if 0, `number_of_letters` specifies the entire word. Appended to the end of the section that was duplicated. | `dup <number_of_letters: NumberNegativeAllowed> [number_of_times: NumberNonZero]` |
 | Duplicate every character | `dua` |
 | Reverse | `rev` |
 | Mirror (Duplicate, reverse, and append) | `mir` |
-| Move first character to end, default one time | `mfl [<number_of_times: NumberNonZero>]` |
-| Move last character to start, default one time | `mlf [<number_of_times: NumberNonZero>]` |
+| Move first character to end, default one time | `mfl [number_of_times: NumberNonZero]` |
+| Move last character to start, default one time | `mlf [number_of_times: NumberNonZero]` |
 | Insert string at position (-1 for last) | `ins <to_insert: String> <position: NumberOrNegative1>` |
 | Insert character at position (-1 for last) | `inc <to_insert: Character> <position: NumberOrNegative1>` |
 | Delete number of characters at position (-1 for end). If 0 specified for number, all from `<position>` onward deleted | `del <number: Number> <position: NumberOrNegative1>` |
@@ -123,7 +123,7 @@ sudo apt install hashcat
 ## Allowed Characters
 **Allowed Characters:**
 
-`abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789«space»!”#$%&’()*+,-./:;<=>?@[\]^_`{|}~`
+```abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789«space»!”#$%&’()*+,-./:;<=>?@[\]^_`{|}~```
 
 **The following must always be escaped to remain XML-safe:**
 
