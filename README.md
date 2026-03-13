@@ -1,18 +1,5 @@
 # Hashcat Rule Generator
 
-## Installing
-
-After building with `Release` configure preset:
-```
-sudo cmake --install /Users/levi/hashcat_rule_generator/build/release
-```
-
-### Uninstall
-
-```
-sudo xargs rm < build/release/install_manifest.txt
-```
-
 ## Basic Usage
 **Usage:**
 ```
@@ -171,3 +158,31 @@ sudo apt install hashcat
 `?s`: ```«space»!”#$%&'()*+,-./:;<=>?@[\]^_`{|}~```
 
 `?a`: `?l?u?d?s`
+
+## Dev Environment Setup
+
+Preferred development environment is vscode. Tested on mac.
+
+1. Using homebrew install `llvm`, `ninja`, `cmake`
+2. To override system clang, append `export PATH="/opt/homebrew/opt/llvm/bin:$PATH"` to ~/.zshrc
+3. Install extensions "CMake Tools" and "C/C++"
+4. Clone the git repo using "Clone Git Repository..." under the menu page
+
+### Build
+
+`CMake: Select Configure Preset` to switch between debug/release
+
+Click `Build` in the bottom bar to build
+
+### Installing
+
+After building with `Release` configure preset:
+```
+sudo cmake --install /Users/levi/hashcat_rule_generator/build/release
+```
+
+### Uninstall
+
+```
+sudo xargs rm < build/release/install_manifest.txt
+```
