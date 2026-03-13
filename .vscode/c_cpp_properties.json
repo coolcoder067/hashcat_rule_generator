@@ -1,0 +1,12 @@
+{
+    "configurations": [
+        {
+            "name": "Mac Custom",
+            "includePath": [
+                "${workspaceFolder}/**"
+            ],
+            "cppStandard": "c++20"
+        }
+    ],
+    "version": 4
+}
