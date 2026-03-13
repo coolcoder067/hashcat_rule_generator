@@ -26,15 +26,15 @@ jobs:
         run: cmake --preset release-default
       - name: Build
         run: cmake --build build/release-default
-      - name: Rename artifact
-        run: |
-          if [[ "${{ matrix.os }}" == "windows-latest" ]]; then
-            mv build/release-default/rulegenerator.exe rulegenerator-windows.exe
-          elif [[ "${{ matrix.os }}" == "ubuntu-latest" ]]; then
-            mv build/release-default/rulegenerator rulegenerator-linux
-          elif [[ "${{ matrix.os }}" == "macos-latest" ]]; then
-            mv build/release-default/rulegenerator rulegenerator-macos
-          fi
+      - name: Rename artifact (windows)
+        if: matrix.os == 'windows-latest'
+        run: mv build/release-default/rulegenerator.exe rulegenerator-windows.exe
+      - name: Rename artifact (linux)
+        if: matrix.os == 'ubuntu-latest'
+        run: mv build/release-default/rulegenerator rulegenerator-linux
+      - name: Rename artifact (mac)
+        if: matrix.os == 'macos-latest'
+        run: mv build/release-default/rulegenerator rulegenerator-macos
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
