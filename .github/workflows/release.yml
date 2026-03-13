@@ -29,11 +29,11 @@ jobs:
       - name: Rename artifact
         run: |
           if [[ "${{ matrix.os }}" == "windows-latest" ]]; then
-            mv build/release/rulegenerator.exe rulegenerator-windows.exe
+            mv build/release-default/rulegenerator.exe rulegenerator-windows.exe
           elif [[ "${{ matrix.os }}" == "ubuntu-latest" ]]; then
-            mv build/release/rulegenerator rulegenerator-linux
+            mv build/release-default/rulegenerator rulegenerator-linux
           elif [[ "${{ matrix.os }}" == "macos-latest" ]]; then
-            mv build/release/rulegenerator rulegenerator-macos
+            mv build/release-default/rulegenerator rulegenerator-macos
           fi
       - name: Upload artifact
         uses: actions/upload-artifact@v7
