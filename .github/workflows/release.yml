@@ -4,7 +4,6 @@ on:
   push:
     tags:
       - '*'
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -53,15 +52,11 @@ jobs:
           path: artifacts
       - name: Set release metadata
         run: |
-          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
-            VERSION="${GITHUB_REF_NAME}"
-            if [[ "$VERSION" == *-rc* ]]; then
-              PRERELEASE=true
-            else
-              PRERELEASE=false
-            fi
+          VERSION="${GITHUB_REF_NAME}"
+          if [[ "$VERSION" == *-rc* ]]; then
+            PRERELEASE=true
           else
-            VERSION="dev-$(date -u +'%Y%m%d-%H%M%S')"
+            PRERELEASE=false
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "prerelease=$PRERELEASE" >> "$GITHUB_OUTPUT"
