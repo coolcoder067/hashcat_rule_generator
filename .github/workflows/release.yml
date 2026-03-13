@@ -39,3 +39,19 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           path: rulegenerator-*
+          name: rulegenerator-${{ matrix.os }}
+
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    name: Create GitHub Release
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v7
+        with:
+          path: artifacts
+      - name: Create Release
+        uses: actions/softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
