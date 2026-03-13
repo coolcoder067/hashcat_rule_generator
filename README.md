@@ -1,5 +1,18 @@
 # Hashcat Rule Generator
 
+## Installing
+
+After building with `Release` configure preset:
+```
+sudo cmake --install /Users/levi/hashcat_rule_generator/build/release
+```
+
+### Uninstall
+
+```
+sudo xargs rm < build/release/install_manifest.txt
+```
+
 ## Basic Usage
 **Usage:**
 ```
